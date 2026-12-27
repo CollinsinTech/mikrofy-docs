@@ -1,0 +1,853 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* ==========================================================================
+   Mikrofy Developer Docs — restored offline stylesheet
+   Works *with* Starlight's existing layout (fixed header, fixed sidebar,
+   .main-frame padding-inline-start) rather than overriding it.
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --md-color-bg: #ffffff;
+  --md-color-surface: #fafafa;
+  --md-color-text: #1f2937;
+  --md-color-text-soft: #4b5563;
+  --md-color-border: #e5e7eb;
+  --md-color-accent: #4f5fff;
+  --md-color-accent-hover: #3b4bff;
+  --md-color-code-bg: #f3f4f6;
+  --md-color-code-text: #9a3412;
+  --md-color-sidebar-bg: #f8fafc;
+  --md-color-sidebar-border: #e2e8f0;
+  --md-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+[data-theme="dark"] {
+  --md-color-bg: #05070D;
+  --md-color-surface: #0A0C14;
+  --md-color-text: #e5e7eb;
+  --md-color-text-soft: #94a3b8;
+  --md-color-border: #1e2230;
+  --md-color-accent: #4f5fff;
+  --md-color-accent-hover: #6b7bff;
+  --md-color-code-bg: #0A0C14;
+  --md-color-code-text: #fbbf24;
+  --md-color-sidebar-bg: #05070D;
+  --md-color-sidebar-border: #1e2230;
+  --md-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--md-color-text);
+  background: var(--md-color-bg);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Skip link */
+a[href^="#_top"], .skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 9999;
+}
+a[href^="#_top"]:focus, .skip-to-content:focus {
+  left: 0.5rem; top: 0.5rem;
+  width: auto; height: auto;
+  padding: 0.5rem 1rem;
+  background: var(--md-color-accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  font-weight: 600;
+}
+
+/* ---------- Page shell ---------- */
+/* Starlight already sets .page { flex-direction: column; min-height: 100vh } */
+.page {
+  overflow-x: hidden;
+}
+body { overflow-x: hidden; }
+
+/* ---------- Header ---------- */
+/* Starlight sets .header { position: fixed; width: 100%; } — keep it.
+   We only add visual styling. */
+.header {
+  background: var(--md-color-bg);
+  border-bottom: 1px solid var(--md-color-border);
+  box-shadow: var(--md-shadow);
+}
+.title-wrapper { display: flex; align-items: center; gap: 0.625rem; text-wrap: nowrap; }
+.site-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--md-color-text);
+  font-weight: 700;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+.site-title img { width: 2rem; height: 2rem; display: block; }
+.site-title:hover { color: var(--md-color-accent); }
+
+.right-group { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+.site-search { position: relative; }
+
+/* ---------- Sidebar ---------- */
+/* Starlight positions .sidebar-pane (fixed, width var(--sl-sidebar-width)).
+   We style nav.sidebar's inner content. */
+nav.sidebar {
+  width: 16rem;
+  background: var(--md-color-sidebar-bg);
+  border-right: 1px solid var(--md-color-sidebar-border);
+  overflow-y: auto;
+}
+.sidebar-content { padding: 1rem 0.75rem; }
+.sidebar-content a {
+  display: block;
+  padding: 0.45rem 0.75rem;
+  margin: 0.1rem 0.15rem;
+  border-radius: 0.5rem;
+  color: var(--md-color-text-soft);
+  text-decoration: none;
+  font-size: 0.875rem;
+  border: 1px solid transparent;
+}
+.sidebar-content a:hover { background: var(--md-color-surface); color: var(--md-color-text); }
+.sidebar-content a[aria-current="page"] {
+  background: var(--md-color-accent);
+  color: #ffffff;
+}
+.sidebar-content a.large { font-size: 1rem; font-weight: 600; padding: 0.6rem 0.85rem; }
+
+/* ---------- Mobile menu button ---------- */
+starlight-menu-button { display: none; } /* Starlight shows it on mobile */
+
+/* ---------- Content / typography ---------- */
+/* Starlight sets .main-frame { padding-top: ...; padding-inline-start: var(--sl-content-inline-start) }
+   which already clears the fixed header + sidebar. We only style typography. */
+main h1 {
+  font-size: 2rem; font-weight: 800; letter-spacing: -0.01em;
+  margin: 0 0 0.25rem; color: var(--md-color-text);
+}
+main h2 {
+  font-size: 1.5rem; font-weight: 700; margin: 2rem 0 0.75rem;
+  color: var(--md-color-text); padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--md-color-border);
+}
+main h3 { font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: var(--md-color-text); }
+main h4 { font-size: 1.1rem; font-weight: 600; margin: 1.25rem 0 0.4rem; }
+main p { margin: 0 0 1rem; }
+main a { color: var(--md-color-accent); text-decoration: underline; text-underline-offset: 2px; }
+main a:hover { color: var(--md-color-accent-hover); }
+main ul, main ol { margin: 0.25rem 0 1rem 1.25rem; padding-left: 1rem; }
+main li { margin: 0.2rem 0; }
+main table {
+  width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem;
+}
+main th, main td {
+  border: 1px solid var(--md-color-border); padding: 0.5rem 0.75rem;
+  text-align: left; vertical-align: top;
+}
+main th { background: var(--md-color-surface); font-weight: 600; }
+main blockquote {
+  border-left: 3px solid var(--md-color-accent); margin: 1rem 0;
+  padding: 0.5rem 1rem; color: var(--md-color-text-soft);
+  background: var(--md-color-surface); border-radius: 0 0.375rem 0.375rem 0;
+}
+
+/* ---------- Code blocks ---------- */
+/* Starlight/expressive-code handles pre/code backgrounds. */
+main code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+main pre code {
+  display: block;
+  padding: 1rem;
+  color: var(--md-color-code-text);
+  line-height: 1.5;
+  white-space: pre;
+}
+.expressive-code pre code, .frame pre code {
+  padding: 0; margin: 0; background: transparent; color: inherit;
+}
+
+/* Copy-to-clipboard button on code blocks */
+main pre, .expressive-code, .frame { position: relative; }
+.copy-btn {
+  position: absolute; top: 0.5rem; right: 0.5rem;
+  z-index: 10;
+  background: rgba(0,0,0,0.15); color: #fff;
+  border: none; border-radius: 0.25rem;
+  padding: 0.2rem 0.5rem; font-size: 0.65rem; cursor: pointer;
+  opacity: 0.7; transition: opacity 0.15s, background 0.15s;
+  font-family: inherit;
+}
+[data-theme="dark"] .copy-btn { background: rgba(255,255,255,0.15); }
+.copy-btn:hover { opacity: 1; background: rgba(0,0,0,0.3); }
+[data-theme="dark"] .copy-btn:hover { background: rgba(255,255,255,0.25); }
+.copy-btn.copied { background: var(--md-color-accent); }
+
+/* Starlight badges / cards (keep them readable) */
+.sl-badge { border: 1px solid var(--md-color-border); border-radius: 0.25rem; padding: 0.125rem 0.375rem; font-size: 0.75rem; display: inline-block; margin: 0.1rem; }
+.sl-link-card { border: 1px solid var(--md-color-border); border-radius: 0.5rem; padding: 1rem; background: var(--md-color-surface); }
+
+/* ---------- Pagination ---------- */
+.pagination-links { display: flex; gap: 0.5rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--md-color-border); font-size: 0.875rem; }
+.pagination-links a { color: var(--md-color-accent); text-decoration: none; }
+.pagination-links a:hover { text-decoration: underline; }
+
+/* ---------- Footer ---------- */
+footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--md-color-border); color: var(--md-color-text-soft); font-size: 0.875rem; }
+
+/* ---------- Search modal ---------- */
+dialog[open] { border: none; padding: 0; background: transparent; }
+.search-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  z-index: 100; display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 4rem;
+}
+.search-panel {
+  background: var(--md-color-bg); border: 1px solid var(--md-color-border);
+  border-radius: 0.75rem; width: min(720px, 92vw); max-height: 80vh;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3);
+}
+.search-header {
+  padding: 1rem 1rem 0.75rem; border-bottom: 1px solid var(--md-color-border);
+  display: flex; align-items: center; gap: 0.5rem; background: var(--md-color-surface);
+}
+.search-header input {
+  flex: 1; border: 1px solid var(--md-color-border); border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem; font-size: 0.95rem; background: var(--md-color-bg); color: var(--md-color-text);
+  outline: none;
+}
+.search-header input:focus { border-color: var(--md-color-accent); }
+.search-results { overflow-y: auto; padding: 0.5rem; max-height: calc(80vh - 52px); }
+.search-results a {
+  display: block; padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+  color: var(--md-color-text); text-decoration: none; font-size: 0.95rem;
+}
+.search-results a:hover { background: var(--md-color-surface); color: var(--md-color-accent); }
+.search-empty { padding: 1rem; color: var(--md-color-text-soft); text-align: center; }
+.close-search { background: none; border: none; font-size: 1.5rem; color: var(--md-color-text-soft); cursor: pointer; line-height: 1; }
+
+/* ---------- Lightbox ---------- */
+.lightbox-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  z-index: 200; display: none; align-items: center; justify-content: center;
+  cursor: zoom-out;
+}
+.lightbox-overlay.active { display: flex; }
+.lightbox-content { position: relative; max-width: 95vw; max-height: 90vh; }
+.lightbox-content img { max-width: 100%; max-height: 85vh; display: block; border-radius: 0.5rem; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+.lightbox-close {
+  position: absolute; top: -3.5rem; right: 0;
+  background: transparent; border: none; color: #fff; font-size: 2rem;
+  line-height: 1; cursor: pointer;
+}
+.lightbox-hint {
+  position: absolute; bottom: -2.5rem; left: 50%; transform: translatex(-50%);
+  color: rgba(255,255,255,0.7); font-size: 0.875rem;
+}
+
+/* ---------- Utilities ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+.sl-hidden { display: none; }
+.right-group { display: flex !important; align-items: center; gap: 1rem; }
+.right-group button[data-md-search] { border-radius: var(--radius-1, 4px); border: 1px solid rgba(255,255,255,.35); background: #ffffff1f; color: #f4fbfb; min-height: 2rem; padding: 0 .75rem; display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; font-size: .85rem; }
+.right-group button[data-md-search]:hover { border-color: rgba(255,255,255,.8); background: rgba(255,255,255,.2); }
+[data-theme=dark] .right-group button[data-md-search] { background: #1724328c; border-color: #86cac95c; }
+.hidden { display: none !important; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  header { height: auto; position: static; }
+  .copy-btn { font-size: 0.6rem; padding: 0.15rem 0.4rem; }
+}
+
+@media (min-width: 641px) {
+  .search-overlay { padding-top: 0; align-items: center; justify-content: center; height: 100vh; background: rgba(0,0,0,0.5); }
+  .search-overlay .search-panel { max-height: 70vh; margin: auto; }
+  .search-panel .search-header { background: transparent; border-bottom: none; position: sticky; top: 0; z-index: 2; }
+}
+
+/* ---------- Mikrofy theme overrides (match project/live site) ---------- */
+:root {
+  --sl-color-bg: #05070D;
+  --sl-color-bg-nav: #05070D;
+  --sl-color-bg-sidebar: #05070D;
+  --sl-color-bg-inline-code: #0A0C14;
+  --sl-color-text: #e5e7eb;
+  --sl-color-text-accent: #4f5fff;
+  --sl-color-accent: #4f5fff;
+  --sl-color-accent-high: #6b7bff;
+  --sl-color-accent-low: rgba(79, 95, 255, 0.15);
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #e5e7eb;
+  --sl-color-gray-2: #cbd5e1;
+  --sl-color-gray-3: #94a3b8;
+  --sl-color-gray-4: #64748b;
+  --sl-color-gray-5: #334155;
+  --sl-color-gray-6: #1e2230;
+  --sl-color-black: #000000;
+  --sl-font: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  --sl-color-bg: #05070D;
+  --sl-color-bg-nav: #05070D;
+  --sl-color-bg-sidebar: #05070D;
+  --sl-color-bg-inline-code: #0A0C14;
+  --sl-color-text: #e5e7eb;
+  --sl-color-text-accent: #4f5fff;
+  --sl-color-accent: #4f5fff;
+  --sl-color-accent-high: #6b7bff;
+  --sl-color-accent-low: rgba(79, 95, 255, 0.15);
+}
+:root[data-theme="dark"] body { background: #05070D !important; }
+
+/* ---------- Mikrofy glass/glow/typography overrides ---------- */
+
+:root {
+  --mk-primary: #4f5fff;
+  --mk-primary-soft: rgba(79,95,255,0.15);
+  --mk-card: rgba(10,12,20,0.4);
+  --mk-border: rgba(255,255,255,0.1);
+  --mk-radius: 1rem;
+}
+
+body, .sl-markdown-content, .sl-sidebar, .sl-header {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+}
+
+/* Glass cards for code blocks, tables, callouts */
+.sl-markdown-content pre,
+.sl-markdown-content table,
+.sl-markdown-content .sl-aside,
+.sl-markdown-content blockquote {
+  background: var(--mk-card) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  transition: all 0.3s;
+}
+.sl-markdown-content pre:hover,
+.sl-markdown-content table:hover {
+  border-color: rgba(255,255,255,0.2);
+  box-shadow: 0 12px 40px rgba(79,95,255,0.18);
+}
+
+/* Indigo glow on primary links/buttons */
+.sl-markdown-content a,
+.sl-header a,
+.sl-sidebar a {
+  color: var(--mk-primary);
+}
+.sl-markdown-content a:hover {
+  text-shadow: 0 0 15px rgba(79,95,255,0.3);
+}
+
+/* Neon border on active sidebar item */
+.sl-sidebar a[aria-current="page"],
+.sl-sidebar a.current {
+  border: 1px solid rgba(79,95,255,0.5);
+  box-shadow: 0 0 15px rgba(79,95,255,0.2);
+  border-radius: var(--mk-radius);
+}
+
+/* Sidebar glass */
+.sl-sidebar {
+  background: rgba(5,7,13,0.6) !important;
+  backdrop-filter: blur(24px);
+  border-right: 1px solid var(--mk-border);
+}
+
+/* Header glass */
+.sl-header {
+  background: rgba(5,7,13,0.6) !important;
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--mk-border);
+}
+
+/* Custom scrollbar */
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,0.1);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(148,163,184,0.2);
+}
+
+/* Typography gradient for h1 */
+.sl-markdown-content h1,
+.sl-markdown-content .sl-heading-wrapper h1 {
+  background: linear-gradient(to bottom right, #ffffff, #ffffff, rgba(255,255,255,0.6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+/* Landing hero glow */
+.hero, .sl-hero, [class*="hero"] {
+  box-shadow: 0 0 40px rgba(79,95,255,0.15);
+}
+
+/* Card radius globally */
+.sl-card, .card {
+  border-radius: var(--mk-radius);
+}
+
+/* ---------- Background glows (match project) ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(79,95,255,0.08), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(99,102,241,0.08), transparent 40%);
+}
+
+/* ---------- Comprehensive Starlight variable override (match project) ---------- */
+:root, :root[data-theme="dark"] {
+  --sl-color-bg: #05070D;
+  --sl-color-bg-nav: #05070D;
+  --sl-color-bg-sidebar: #05070D;
+  --sl-color-bg-accent: #0A0C14;
+  --sl-color-bg-inline-code: #0A0C14;
+  --sl-color-text: #e5e7eb;
+  --sl-color-text-accent: #4f5fff;
+  --sl-color-accent: #4f5fff;
+  --sl-color-accent-high: #6b7bff;
+  --sl-color-accent-low: rgba(79,95,255,0.15);
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #e5e7eb;
+  --sl-color-gray-2: #cbd5e1;
+  --sl-color-gray-3: #94a3b8;
+  --sl-color-gray-4: #64748b;
+  --sl-color-gray-5: #334155;
+  --sl-color-gray-6: #1e2230;
+  --sl-color-black: #000000;
+  --sl-color-hairline: rgba(255,255,255,0.1);
+  --sl-color-hairline-light: rgba(255,255,255,0.05);
+  --sl-color-hairline-shade: rgba(255,255,255,0.15);
+  --sl-color-asides-border: rgba(79,95,255,0.5);
+  --sl-color-asides-text-accent: #4f5fff;
+  --sl-font: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --sl-sidebar-width: 300px;
+  --sl-nav-height: 4rem;
+  --sl-content-width: 50rem;
+  --sl-content-pad-x: 2rem;
+  --sl-border-radius: 1rem;
+}
+
+/* Header */
+.sl-header {
+  background: rgba(5,7,13,0.6) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  height: var(--sl-nav-height);
+}
+
+/* Sidebar */
+.sl-sidebar {
+  background: rgba(5,7,13,0.6) !important;
+  backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(255,255,255,0.1);
+  width: var(--sl-sidebar-width);
+}
+.sl-sidebar a {
+  border-radius: 0.75rem;
+  transition: all 0.2s;
+}
+.sl-sidebar a:hover {
+  background: rgba(79,95,255,0.08);
+  color: #4f5fff;
+}
+.sl-sidebar a[aria-current="page"] {
+  background: rgba(79,95,255,0.12);
+  border: 1px solid rgba(79,95,255,0.5);
+  box-shadow: 0 0 15px rgba(79,95,255,0.2);
+  color: #4f5fff;
+}
+
+/* Content panel */
+.content-panel, .sl-container {
+  max-width: var(--sl-content-width);
+}
+
+/* Code blocks */
+.sl-markdown-content pre {
+  border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--mk-card) !important;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+
+/* Tables */
+.sl-markdown-content table {
+  border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+
+/* Asides/callouts */
+.sl-markdown-content .sl-aside,
+.sl-markdown-content blockquote {
+  border-radius: 1rem;
+  border-left: 4px solid #4f5fff;
+  background: rgba(79,95,255,0.05);
+}
+
+/* Buttons */
+.sl-markdown-content .sl-link-button,
+button, .btn {
+  border-radius: 1rem;
+  background: #4f5fff;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(79,95,255,0.2);
+}
+.sl-markdown-content .sl-link-button:hover,
+button:hover {
+  background: #6b7bff;
+  box-shadow: 0 0 25px rgba(79,95,255,0.35);
+}
+
+/* Typography */
+.sl-markdown-content h1, .sl-markdown-content h2, .sl-markdown-content h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.sl-markdown-content h1 {
+  background: linear-gradient(to bottom right, #ffffff, #ffffff, rgba(255,255,255,0.6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+/* ---------- Replace green with indigo (match mikrofy) ---------- */
+:root, :root[data-theme="dark"] {
+  --sl-color-green: #4f5fff;
+  --sl-color-green-high: #6b7bff;
+  --sl-color-green-low: rgba(79,95,255,0.15);
+  --sl-color-blue: #4f5fff;
+  --sl-color-blue-high: #6b7bff;
+  --sl-color-blue-low: rgba(79,95,255,0.15);
+  --sl-color-orange: #4f5fff;
+  --sl-color-orange-high: #6b7bff;
+  --sl-color-orange-low: rgba(79,95,255,0.15);
+  --sl-color-purple: #4f5fff;
+  --sl-color-purple-high: #6b7bff;
+  --sl-color-purple-low: rgba(79,95,255,0.15);
+  --sl-badge-success-bg: #4f5fff;
+  --sl-badge-success-border: #4f5fff;
+  --sl-color-asides-type-tip-border: #4f5fff;
+}
+.sl-markdown-content .sl-aside--tip,
+.sl-markdown-content .sl-aside--success,
+.sl-markdown-content .success {
+  border-color: #4f5fff;
+  background: rgba(79,95,255,0.05);
+}
+
+
+/* ---------- Final sidebar/header upgrade (highest priority) ---------- */
+:root[data-theme="dark"] nav.sidebar,
+:root[data-theme="dark"] nav.sidebar * {
+  background: #05070D !important;
+  color: #e5e7eb !important;
+}
+nav.sidebar a,
+nav.sidebar a:visited,
+nav.sidebar a:hover,
+nav.sidebar a[aria-current="page"] {
+  color: #e5e7eb !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+nav.sidebar a[aria-current="page"],
+nav.sidebar a.current,
+nav.sidebar a[aria-current="true"] {
+  color: #4f5fff !important;
+  background: rgba(79,95,255,0.12) !important;
+  border: 1px solid rgba(79,95,255,0.5) !important;
+  box-shadow: 0 0 15px rgba(79,95,255,0.25) !important;
+}
+/* Keep accent glow, remove any leftover green tint */
+nav.sidebar a[aria-current="page"]::before,
+nav.sidebar a[aria-current="page"]::after,
+nav.sidebar a[aria-current="page"] .sl-badge,
+nav.sidebar a[aria-current="page"] * {
+  --sl-color-accent: #4f5fff !important;
+  --sl-color-accent-high: #6b7bff !important;
+  --sl-color-accent-low: rgba(79,95,255,0.15) !important;
+  color: #4f5fff !important;
+}
+:root[data-theme="dark"] header.header,
+:root[data-theme="dark"] header.header *,
+:root[data-theme="dark"] .sl-header,
+:root[data-theme="dark"] .sl-header * {
+  background: rgba(5,7,13,0.6) !important;
+  color: #e5e7eb !important;
+}
+
+
+/* ---------- Content panel background (final) ---------- */
+:root[data-theme="dark"] .content-panel,
+:root[data-theme="dark"] main,
+:root[data-theme="dark"] main .main-frame,
+:root[data-theme="dark"] .main-frame {
+  background: #05070D !important;
+  background-image: radial-gradient(circle at 20% 10%, rgba(79,95,255,0.06), transparent 45%);
+  color: #e5e7eb !important;
+}
+.content-panel .sl-container,
+main .sl-container {
+  color: #e5e7eb !important;
+}
+.content-panel h1,
+.content-panel h2,
+.content-panel h3,
+.content-panel h4,
+.content-panel p,
+.content-panel li,
+.content-panel a {
+  color: inherit !important;
+}
+.content-panel a {
+  color: #4f5fff !important;
+}
+.content-panel a:hover {
+  color: #6b7bff !important;
+}
+
+/* ==========================================================================
+   LIGHT MODE — make the whole app light when [data-theme="light"]
+   ========================================================================== */
+:root[data-theme="light"] {
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #f8fafc;
+  --sl-color-bg-accent: #f1f5f9;
+  --sl-color-bg-inline-code: #f1f5f9;
+  --sl-color-text: #1f2937;
+  --sl-color-text-accent: #4f5fff;
+  --sl-color-accent: #4f5fff;
+  --sl-color-accent-high: #3b4bff;
+  --sl-color-accent-low: rgba(79, 95, 255, 0.1);
+  --sl-color-white: #1f2937;
+  --sl-color-gray-1: #1f2937;
+  --sl-color-gray-2: #374151;
+  --sl-color-gray-3: #4b5563;
+  --sl-color-gray-4: #6b7280;
+  --sl-color-gray-5: #9ca3af;
+  --sl-color-gray-6: #d1d5db;
+  --sl-color-black: #000000;
+  --sl-color-hairline: rgba(0, 0, 0, 0.1);
+  --sl-color-hairline-light: rgba(0, 0, 0, 0.05);
+  --sl-color-hairline-shade: rgba(0, 0, 0, 0.15);
+  --sl-color-asides-border: rgba(79, 95, 255, 0.4);
+  --sl-color-asides-text-accent: #4f5fff;
+  --sl-font: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --mk-card: rgba(248, 250, 252, 0.9);
+  --mk-border: rgba(0, 0, 0, 0.1);
+  --md-color-bg: #ffffff;
+  --md-color-surface: #f8fafc;
+  --md-color-text: #1f2937;
+  --md-color-text-soft: #4b5563;
+  --md-color-border: #e5e7eb;
+  --md-color-code-bg: #f3f4f6;
+  --md-color-code-text: #9a3412;
+  --md-color-sidebar-bg: #f8fafc;
+  --md-color-sidebar-border: #e2e8f0;
+  --md-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+:root[data-theme="light"] body {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+}
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(79,95,255,0.04), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(99,102,241,0.04), transparent 40%);
+}
+:root[data-theme="light"] .sl-header,
+:root[data-theme="light"] header.header {
+  background: rgba(255,255,255,0.7) !important;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  color: #1f2937 !important;
+}
+:root[data-theme="light"] .sl-sidebar,
+:root[data-theme="light"] nav.sidebar,
+:root[data-theme="light"] .sidebar-pane,
+:root[data-theme="light"] .sidebar-content {
+  background: rgba(248,250,252,0.9) !important;
+  border-right: 1px solid rgba(0,0,0,0.1);
+  color: #1f2937 !important;
+}
+:root[data-theme="light"] nav.sidebar * {
+  background: transparent !important;
+  color: #1f2937 !important;
+}
+:root[data-theme="light"] .sl-sidebar a {
+  color: #4b5563 !important;
+}
+:root[data-theme="light"] .sl-sidebar a:hover {
+  background: rgba(79,95,255,0.08) !important;
+  color: #4f5fff !important;
+}
+:root[data-theme="light"] .sl-sidebar a[aria-current="page"] {
+  background: rgba(79,95,255,0.12) !important;
+  color: #4f5fff !important;
+}
+:root[data-theme="light"] .content-panel,
+:root[data-theme="light"] main,
+:root[data-theme="light"] .main-frame,
+:root[data-theme="light"] main .main-frame {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  background-image: radial-gradient(circle at 20% 10%, rgba(79,95,255,0.03), transparent 45%);
+}
+:root[data-theme="light"] .sl-markdown-content {
+  color: #1f2937 !important;
+}
+:root[data-theme="light"] .sl-markdown-content h1,
+:root[data-theme="light"] .sl-markdown-content h2,
+:root[data-theme="light"] .sl-markdown-content h3 {
+  color: #111827 !important;
+}
+:root[data-theme="light"] .sl-markdown-content h1 {
+  background: linear-gradient(to bottom right, #111827, #1f2937, rgba(31,41,55,0.6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-theme="light"] .sl-markdown-content p,
+:root[data-theme="light"] .sl-markdown-content li {
+  color: #1f2937 !important;
+}
+:root[data-theme="light"] .sl-markdown-content a {
+  color: #4f5fff !important;
+}
+:root[data-theme="light"] .sl-markdown-content pre,
+:root[data-theme="light"] .sl-markdown-content table,
+:root[data-theme="light"] .sl-markdown-content .sl-aside,
+:root[data-theme="light"] .sl-markdown-content blockquote {
+  background: rgba(248,250,252,0.9) !important;
+  border: 1px solid rgba(0,0,0,0.1);
+  color: #1f2937 !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+:root[data-theme="light"] .sl-markdown-content pre code {
+  color: #9a3412 !important;
+}
+:root[data-theme="light"] .sl-markdown-content th,
+:root[data-theme="light"] .sl-markdown-content td {
+  border-color: rgba(0,0,0,0.1) !important;
+  color: #1f2937 !important;
+}
+:root[data-theme="light"] .sl-markdown-content th {
+  background: #f1f5f9 !important;
+}
+:root[data-theme="light"] .sl-markdown-content blockquote {
+  background: rgba(79,95,255,0.05) !important;
+  color: #4b5563 !important;
+}
+:root[data-theme="light"] main h1,
+:root[data-theme="light"] main h2,
+:root[data-theme="light"] main h3 {
+  color: #111827 !important;
+}
+:root[data-theme="light"] .search-panel {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+}
+:root[data-theme="light"] .search-header {
+  background: #f8fafc !important;
+}
+:root[data-theme="light"] .search-results a {
+  color: #1f2937 !important;
+}
+:root[data-theme="light"] .search-results a:hover {
+  background: #f1f5f9 !important;
+  color: #4f5fff !important;
+}
+:root[data-theme="light"] .right-group button[data-md-search] {
+  border: 1px solid rgba(0,0,0,0.2);
+  background: rgba(0,0,0,0.05);
+  color: #1f2937;
+}
+:root[data-theme="light"] .right-group button[data-md-search]:hover {
+  background: rgba(0,0,0,0.1);
+}
+
+/* Light mode: ensure white text becomes dark for visibility */
+:root[data-theme="light"] .copy-btn { color: #1f2937 !important; background: rgba(0,0,0,0.08) !important; }
+:root[data-theme="light"] .copy-btn:hover { background: rgba(0,0,0,0.15) !important; }
+:root[data-theme="light"] .sl-link-card .title { color: #111827 !important; }
+:root[data-theme="light"] .sl-markdown-content h1,
+:root[data-theme="light"] .sl-markdown-content h2,
+:root[data-theme="light"] .sl-markdown-content h3 { color: #111827 !important; }
+
+/* Diagrams: scale to fit container, keep aspect ratio, visible details */
+img[src*="diagrams/"] {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem auto;
+  border-radius: 0.5rem;
+}
+
+/* Light mode: header components (social icons, search button) must be dark, not white */
+:root[data-theme="light"] .social-icons,
+:root[data-theme="light"] .social-icons a,
+:root[data-theme="light"] .social-icons svg {
+  color: #1f2937 !important;
+  fill: #1f2937 !important;
+}
+:root[data-theme="light"] .right-group button[data-md-search],
+:root[data-theme="light"] .right-group button[data-md-search] * {
+  color: #1f2937 !important;
+  fill: #1f2937 !important;
+}
+:root[data-theme="light"] .right-group button[data-md-search] {
+  border: 1px solid rgba(0,0,0,0.25) !important;
+  background: rgba(0,0,0,0.06) !important;
+}
+
+/* Light mode: override Starlight's forced-white header title and links */
+:root[data-theme="light"] .site-title,
+:root[data-theme="light"] .site-title *,
+:root[data-theme="light"] header.header a,
+:root[data-theme="light"] header.header button,
+:root[data-theme="light"] site-search button {
+  color: #1f2937 !important;
+}
